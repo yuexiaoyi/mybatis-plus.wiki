@@ -123,3 +123,18 @@ public class User {
 
 	}
 程序会报错。因为数据库里面没有remark字段。
+
+实现方法：
+（1）使用transient来修饰字段。该字段不能被序列化。
+
+private transient String remark;
+
+（2）使用static来修饰字段。该字段是类共有的，修改值会有问题。
+
+private static String remark;
+
+(3)使用TableField。
+
+    @TableField(exist = false)
+    private  String remark;
+
